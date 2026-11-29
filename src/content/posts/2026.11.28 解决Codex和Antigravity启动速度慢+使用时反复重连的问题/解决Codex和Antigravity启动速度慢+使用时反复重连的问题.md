@@ -161,4 +161,6 @@ Antigravity 可以通过启动脚本设置代理。Windows 使用批处理文件
 
 ## 最后
 
-配好之后，Codex 照常打开，Antigravity 记得从刚做好的入口启动。希望这篇能帮你少折腾一会儿。
+配好之后，Codex 照常打开，Antigravity 记得从刚做好的入口启动。希望这篇文章能帮你少折腾一会儿。
+
+![](<./salute.png>)
