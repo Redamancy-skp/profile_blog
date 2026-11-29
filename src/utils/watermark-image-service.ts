@@ -38,13 +38,18 @@ const DEFAULTS: Required<WatermarkServiceConfig> = {
 	contentWidth: 800,
 };
 
-let watermarkCache: { file: string; buffer: Buffer } | undefined;
+let watermarkCache:
+	| { file: string; mtimeMs: number; buffer: Buffer }
+	| undefined;
 
 function loadWatermark(file: string): Buffer | undefined {
 	const abs = path.resolve(process.cwd(), file);
-	if (watermarkCache?.file === abs) return watermarkCache.buffer;
 	if (!fs.existsSync(abs)) return undefined;
-	watermarkCache = { file: abs, buffer: fs.readFileSync(abs) };
+	const { mtimeMs } = fs.statSync(abs);
+	if (watermarkCache?.file === abs && watermarkCache.mtimeMs === mtimeMs) {
+		return watermarkCache.buffer;
+	}
+	watermarkCache = { file: abs, mtimeMs, buffer: fs.readFileSync(abs) };
 	return watermarkCache.buffer;
 }
 
@@ -177,6 +182,14 @@ const watermarkService: LocalImageService = {
 			...validated,
 			watermarkVersion: getWatermarkVersion(getConfig(imageConfig)),
 		};
+	},
+	async getURL(options, imageConfig, logger) {
+		const url = await sharpService.getURL(options, imageConfig, logger);
+		const version = options.watermarkVersion;
+		if (typeof version === "string" && url.includes("?")) {
+			return `${url}&wm=${version}`;
+		}
+		return url;
 	},
 	getHTMLAttributes(options, imageConfig, logger) {
 		const { watermarkVersion: _, ...rest } = options;
