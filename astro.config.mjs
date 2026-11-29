@@ -114,6 +114,13 @@ export default defineConfig({
 	image: {
 		// 组件可自行传入 layout/widths；这里只控制 Markdown 正文图片
 		layout: "none",
+		// 在默认 Sharp 服务基础上为文章图片添加水印
+		service: {
+			entrypoint: "./src/utils/watermark-image-service.ts",
+			config: {
+				watermark: siteConfig.imageOptimization?.watermark,
+			},
+		},
 	},
 
 	integrations: [

@@ -343,6 +343,15 @@ export const siteConfig: SiteConfig = {
 			"*.myanimelist.net",
 			"*.vndb.org",
 		],
+		// 文章图片水印：构建时给 src/content/posts/ 下的图片右下角加水印，原图不变
+		// 修改水印文字：运行 pnpm watermark:gen "新文字"（需在有中文字体的电脑上运行）
+		watermark: {
+			enable: true,
+			// 宽或高小于该值（px）的小图不加水印
+			minSize: 300,
+			// 水印在网页上显示的大致高度（px）
+			displayHeight: 24,
+		},
 	},
 
 	// ── 订阅 (RSS / Atom) 配置 ──────────────────────────────────

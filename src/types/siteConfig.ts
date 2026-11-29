@@ -244,6 +244,18 @@ export type SiteConfig = {
 		 * 仅影响匹配域名的图片标签，不影响其他链接的 referrer 行为
 		 */
 		noReferrerDomains?: string[];
+		/**
+		 * 文章图片水印（构建时叠加到输出图片，原图不变）
+		 * 水印素材由 `pnpm watermark:gen "文字"` 生成到 scripts/assets/watermark.png
+		 */
+		watermark?: {
+			/** 是否启用 */
+			enable?: boolean;
+			/** 宽或高小于该值（px）的图片不加水印，默认 300 */
+			minSize?: number;
+			/** 水印在网页上显示的大致高度（CSS px），默认 18 */
+			displayHeight?: number;
+		};
 	};
 
 	// 订阅 (RSS / Atom) 配置
