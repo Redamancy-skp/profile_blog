@@ -5,6 +5,7 @@ description: 在 Windows 和 macOS 上为 Codex 和 Antigravity 配置本地代�
 tags: [Codex, Antigravity]
 category: 教程
 lang: zh-CN
+slug: codex-antigravity-proxy
 ---
 
 Codex 和 Google Antigravity 启动慢，或使用时反复重连，可以先试试在代理软件中开启 TUN 模式。如果电脑无法顺利开启 TUN 模式，可以让客户端通过代理软件的本地端口连接。下面分别介绍 Windows 和 macOS 的设置步骤。
